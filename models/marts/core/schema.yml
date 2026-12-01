@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: dim_date
+    columns:
+      - name: date_key # cambia por el nombre exacto de tu llave en dim_date
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_provider
+    columns:
+      - name: provider_sk
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_servicecategory
+    columns:
+      - name: category_sk # cambia por el nombre exacto de tu llave en dim_servicecategory
+        tests:
+          - unique
+          - not_null
+
+  - name: fact_sales
+    columns:
+      - name: sale_sk
+        tests:
+          - unique
+          - not_null
+      - name: provider_sk
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_provider')
+              field: provider_sk
+      - name: servicecategory_sk
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_servicecategory')
+              field: category_sk

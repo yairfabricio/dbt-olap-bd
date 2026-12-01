@@ -1,0 +1,24 @@
+version: 2
+
+sources:
+  - name: fdw_bd1
+    description: "Base de datos operativa C conectada vía Foreign Data Wrapper"
+    schema: fdw_bd1
+    tables:
+      - name: api_bookingservice
+      - name: api_booking
+      - name: api_provider
+      - name: api_servicedetail
+      - name: api_servicecategory
+      - name: api_bookingpax
+
+  - name: fdw_bd2
+    description: "Base de datos operativa T conectada vía Foreign Data Wrapper"
+    schema: fdw_bd2
+    tables:
+      - name: api_bookingservice
+      - name: api_booking
+      - name: api_provider
+      - name: api_servicedetail
+      - name: api_servicecategory
+      - name: api_bookingpax
