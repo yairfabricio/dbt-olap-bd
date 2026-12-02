@@ -17,3 +17,10 @@ Validado mediante `dbt build` con 25 ejecuciones entre modelos y pruebas genéri
    ```bash
    cd olap_bd
    dbt deps
+
+## Evidencia de Ejecución y Linaje de Datos (DAG)
+
+### Grafo de Linaje en dbt Docs
+![Linaje del modelo dimensional][def]
+
+[def]: docs/dbt_lineage_dag.png
